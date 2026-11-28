@@ -21,7 +21,7 @@
     [["o", "◐"], ["a", "A"], ["b", "B"], ["c", "C"]].forEach(function (x) { var b = document.createElement("button"); b.dataset.k = x[0]; b.textContent = x[1]; b.title = x[0] === "o" ? "Исходный" : "Стиль " + x[1]; b.onclick = function () { apply(x[0], true); }; s.appendChild(b); });
     document.body.appendChild(s);
     var q = (location.search.match(/[?&]style=([abco])/) || [])[1];
-    apply(q || ls(K) || "c", !!q || !ls(K));
+    apply(q || ls(K) || "b", !!q || !ls(K));
     new MutationObserver(countUp).observe(document.getElementById("view") || document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
