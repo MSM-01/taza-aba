@@ -8,7 +8,7 @@ set -euo pipefail
 : "${SUPABASE_ACCESS_TOKEN:?Нужен SUPABASE_ACCESS_TOKEN}"
 cd "$(dirname "$0")"
 API=https://api.supabase.com/v1; H=(-H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json")
-REGION="${SUPABASE_REGION:-ap-south-1}"; SITE="${SITE_URL:-https://taza-aba.surge.sh/}"
+REGION="${SUPABASE_REGION:-ap-south-1}"; SITE="${SITE_URL:-https://msm-01.github.io/taza-aba/}"
 if [ -z "${SUPABASE_DB_PASS:-}" ]; then SUPABASE_DB_PASS=$(python3 -c 'import secrets;print(secrets.token_urlsafe(24))'); umask 077; echo "$SUPABASE_DB_PASS" > .db_pass; fi
 REF="${SUPABASE_REF:-}"; [ -n "$REF" ] || REF=$(curl -fsS "${H[@]}" $API/projects | python3 -c 'import json,sys;p=[x for x in json.load(sys.stdin) if x["name"]==sys.argv[1]];print(p[0]["id"] if p else "")' "${SUPABASE_PROJECT_NAME:-taza-aba}")
 if [ -z "$REF" ]; then

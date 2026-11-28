@@ -535,7 +535,7 @@ function gvRender(el, G) {
   const zm = gvZoneMode(R), Z = zm ? gvZones(R) : [], myD = R.find(r => r.id === state.district) || null, myZ = myD ? Z.find(z => z.rows.includes(myD)) : null;
   const TBL = `<div class="gv-tw"><table class="gv-t"><thead><tr><th>#</th><th>${GV("cD")}</th><th>${GV("cNow")}</th><th>${GV("c7")}</th><th>${GV("c30")}</th><th>${GV("cH")}</th><th>${GV("cT")}</th></tr></thead>
       <tbody>${by30.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td>${pin(r.now)}</td><td>${pin(r.a7)}</td><td>${pin(r.a30)}</td><td>${r.hOver}<span class="muted">/${r.hN}</span></td><td>${pin(r.tmrMax)}</td></tr>`).join("")}</tbody></table></div>`;
-  el.innerHTML = `<div class="gv-print-h"><div><b>Таза Аба · ${esc(GV("repH"))} · ${esc(tr(cityObj().name))}</b><br><span class="small">${esc(GV("repGen", { t: new Date(G.at).toLocaleString(numLocale()) }))} · ${esc(SITE_URL)}</span></div><figure class="gv-qr"><img src="icons/qr-site.svg" alt="QR: https://taza-aba.surge.sh/" width="76" height="76"><figcaption>${GV("qrCap")}<br>taza-aba.surge.sh</figcaption></figure></div>
+  el.innerHTML = `<div class="gv-print-h"><div><b>Таза Аба · ${esc(GV("repH"))} · ${esc(tr(cityObj().name))}</b><br><span class="small">${esc(GV("repGen", { t: new Date(G.at).toLocaleString(numLocale()) }))} · ${esc(SITE_URL)}</span></div><figure class="gv-qr"><img src="icons/qr-site.svg" alt="QR: https://msm-01.github.io/taza-aba/" width="76" height="76"><figcaption>${GV("qrCap")}<br>msm-01.github.io/taza-aba</figcaption></figure></div>
     <h1>${GV("title")}</h1><p class="sub">${esc(GV("sub", { city: tr(cityObj().name) }))}</p>
     <div class="gv-acts gv-noprint"><button class="btn" id="gvPrint" type="button">🖨️ ${GV("print")}</button><button class="btn ghost" id="gvCsv" type="button">⬇️ ${GV("csv")}</button><button class="btn ghost" id="gvJson" type="button">⬇️ ${GV("json")}</button><a class="btn ghost" href="#govbrief">${GV("bLink")}</a><a class="btn ghost" href="#govpolicy">${GV("polLink")}</a></div>
     ${gvBanner(G)}
@@ -684,7 +684,7 @@ function gvBriefRender(el, G) {
   const li = B.tmr != null ? gvLvlIdx(B.tmr) : 0, L = B.tmr != null ? level(B.tmr) : null;
   el.innerHTML = `<div class="gb-sheet">
     <div class="gb-head"><div><p class="gv-noprint small"><a href="#gov">${GV("bFull")}</a></p><h1>${GV("bTitle")}</h1><p class="sub">${esc(GV("bSub", { city: c, date: new Date(G.at).toLocaleDateString(numLocale()) }))}</p></div>
-      <figure class="gb-qr"><img src="icons/qr-site.svg" alt="QR: https://taza-aba.surge.sh/" width="72" height="72"><figcaption>taza-aba.surge.sh</figcaption></figure></div>
+      <figure class="gb-qr"><img src="icons/qr-site.svg" alt="QR: https://msm-01.github.io/taza-aba/" width="72" height="72"><figcaption>msm-01.github.io/taza-aba</figcaption></figure></div>
     <div class="gv-acts gv-noprint"><button class="btn" id="gbPrint" type="button">${GV("bPrint")}</button><button class="btn ghost" id="gbCopy" type="button">${GV("bCopy")}</button></div>
     <section class="card gb-s"><h3>${GV("bS1")}</h3><div class="gb-k">
       <div><small>${GV("bNow")}</small>${pin(B.now)}</div><div><small>${GV("b30")}</small>${pin(B.a30)}</div>
@@ -804,12 +804,12 @@ function gvGzRender(el, G) {
   const pin = a => a == null ? "—" : `<span class="gv-chip" style="background:${level(a).color}">${Math.round(a)}</span>`;
   const sheet = () => gvWithLang(GZL, () => `<article class="gz-sheet" lang="${GZL}">
     <header class="gz-head"><div><h1>${esc(GZ_KY.title)}</h1><p class="sub">${esc(GZ_KY.sub.replace("{city}", P.c).replace("{date}", P.date))}</p></div>
-      <figure class="gb-qr gz-qr"><img src="icons/qr-site.svg" alt="QR: https://taza-aba.surge.sh/" width="64" height="64"><figcaption>taza-aba.surge.sh</figcaption></figure></header>
+      <figure class="gb-qr gz-qr"><img src="icons/qr-site.svg" alt="QR: https://msm-01.github.io/taza-aba/" width="64" height="64"><figcaption>msm-01.github.io/taza-aba</figcaption></figure></header>
     <section class="gz-s"><h3>${GZ_KY.s1}</h3><div class="gz-k"><div><small>${GV("b30")}</small>${pin(P.B.a30)}</div><div><small>${GV("bDw")}</small><b>${gvF(P.B.dO)}<span class="small muted"> / ${gvF(P.B.dN)}</span></b></div></div>
       <p class="small" id="gzWin">${P.winLine ? "❄️ " + esc(P.winLine) : ""}</p><p class="small gz-div" id="gzDiv" hidden></p>${P.tn ? `<p class="small gz-tn">🌙 ${esc(P.tn)}</p>` : ""}${P.hr ? `<p class="small gz-hr">🕒 ${esc(P.hr)}</p>` : ""}</section>
     <section class="gz-s"><h3>${GZ_KY.s2}</h3><table class="gz-t"><tbody>${P.lv.map(l => `<tr><td><span class="gz-sw" style="background:${l.c}"></span>${l.r}</td><td><b>${esc(l.n)}</b> — ${esc(l.t)}</td></tr>`).join("")}</tbody></table></section>
     <section class="gz-s gz-two"><div><h3>${GZ_KY.s3}</h3><ul>${P.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h3>${GZ_KY.s4}</h3><ul>${GZ_KY.r.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></section>
-    <footer class="gz-f"><p><b>${GZ_KY.live}</b> taza-aba.surge.sh</p><p class="small muted">${esc(GZ_KY.data)} ${gvAs("airnow")}, ${gvAs("who20")}, ${gvAs("unicef")}, ${gvAs("om")}</p></footer></article>`);
+    <footer class="gz-f"><p><b>${GZ_KY.live}</b> msm-01.github.io/taza-aba</p><p class="small muted">${esc(GZ_KY.data)} ${gvAs("airnow")}, ${gvAs("who20")}, ${gvAs("unicef")}, ${gvAs("om")}</p></footer></article>`);
   el.innerHTML = `<p class="gv-noprint small"><a href="#govbrief">${GV("gzBack")}</a> · <a href="#gov">${GV("bFull")}</a></p>
     <p class="gv-noprint small muted gz-hint">${esc(GV("gzHint"))}</p>
     <div class="gv-acts gv-noprint gz-lang" role="group" aria-label="${esc(GV("gzLang"))}">${[["ky", "Кыргызча"], ["ru", "Русский"]].map(([k, n]) => `<a class="btn${k === GZL ? "" : " ghost"}" href="#govbrief/gazeta${k === "ru" ? "/ru" : ""}" lang="${k}"${k === GZL ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</div>
