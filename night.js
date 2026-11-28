@@ -6,17 +6,17 @@
     ru: { h: "Прогноз по датчикам · 24 ч", peak: "Пик смога", best: "Лучшее время", sens: "Датчиков рядом", range: "диапазон", now: "сейчас",
       acc: "Ошибка прогноза ±{e} мкг/м³ вместо ±{r} у «сырой» модели — на {p}% точнее (проверка на {d} днях, {n} замеров)",
       nosens: "Датчиков рядом нет — это оценка по модели, вечером она может занижать дым печей",
-      stale: "Коэффициенты поправки не обновлялись {d} дн. — прогноз по погоде и печному дыму временно без поправки",
+      stale: "Коэффициенты поправки не обновлялись {d} дн. — применяются последние известные, зимний дым может быть занижен",
       src: "Датчики жителей (Sensor.Community) + модель CAMS · оценка, не измерение", unit: "мкг/м³" },
     ky: { h: "Датчиктер боюнча болжол · 24 с", peak: "Түтүндүн туусу", best: "Эң жакшы убакыт", sens: "Жакын датчиктер", range: "диапазон", now: "азыр",
       acc: "Болжолдун катасы ±{e} мкг/м³ (“чийки” моделде ±{r}) — {p}% тагыраак ({d} күн, {n} өлчөө)",
       nosens: "Жакын жерде датчик жок — бул моделдик баалоо, кечинде меш түтүнүн азайтып көрсөтүшү мүмкүн",
-      stale: "Оңдоо коэффициенттери {d} күн жаңыртылган жок — аба ырайы боюнча оңдоо убактылуу өчүк",
+      stale: "Оңдоо коэффициенттери {d} күн жаңыртылган жок — акыркы белгилүүлөрү колдонулууда, кышкы түтүн азыраак көрсөтүлүшү мүмкүн",
       src: "Тургундардын датчиктери (Sensor.Community) + CAMS модели · баалоо, өлчөө эмес", unit: "мкг/м³" },
     en: { h: "Sensor-based forecast · 24 h", peak: "Smog peak", best: "Best time", sens: "Sensors nearby", range: "range", now: "now",
       acc: "Forecast error ±{e} µg/m³ vs ±{r} for the raw model — {p}% more accurate (checked over {d} days, {n} samples)",
       nosens: "No sensors nearby — model estimate only; in the evening it may underestimate stove smoke",
-      stale: "Correction coefficients not refreshed for {d} days — weather/stove-smoke correction temporarily off",
+      stale: "Correction coefficients not refreshed for {d} days — last known ones are applied; winter smoke may still be underestimated",
       src: "Residents' sensors (Sensor.Community) + CAMS model · estimate, not a measurement", unit: "µg/m³" } };
   const L = () => TX[(typeof LANG !== "undefined" && TX[LANG]) ? LANG : "ru"];
   const fill = (s, p) => Object.keys(p).reduce((a, k) => a.split("{" + k + "}").join(p[k]), s);

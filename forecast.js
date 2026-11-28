@@ -15,6 +15,8 @@
   const PAGES = "https://msm-01.github.io/taza-aba/forecast/coeffs.json", gj = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)));
   (/github\.io$/.test(location.hostname) ? gj("forecast/coeffs.json") : gj(PAGES).catch(() => gj("forecast/coeffs.json"))).then(j => { if (j && j.cities && j.updated !== C.updated) { C = j; reapply(); } }).catch(() => {});
   const fresh = () => Date.now() - Date.parse(C.updated) < 72 * 36e5;
+  /* v106: устаревшие (>72 ч) коэффициенты НЕ отключают поправку на печной дым совсем — зимой модель CAMS без неё занижает смог; используем последние известные до 45 дней, в интерфейсе стоит предупреждение */
+  const usable = () => Date.now() - Date.parse(C.updated) < 45 * 864e5;
   const L1 = x => Math.log(Math.max(0, x) + 1), ex1 = y => Math.max(0, Math.exp(y) - 1);
   const TX = {
     ru: { sens: "Модель CAMS с поправкой по датчикам города ({n} шт.) — оценка", stove: "Оценка (модель + поправка на печной дым)", range: "PM2.5 вероятно {a}–{b} мкг/м³",
@@ -67,7 +69,7 @@
     if (typeof air === "undefined" || !air.byDistrict) return;
     const W = air.wxH, cid = cityId(), cc = (typeof cityObj === "function" && cityObj().center) || null;
     const sens = (air.sensors || []).filter(s => s.p2 != null && (!cc || kmD({ lat: cc[0], lon: cc[1] }, s) <= 25));
-    const cc0 = C.cities && C.cities[cid], useInc = cc0 && fresh() ? cc0.bInc : null;
+    const cc0 = C.cities && C.cities[cid], useInc = cc0 && usable() ? cc0.bInc : null;
     const band = (cc0 && cc0.band) || DEF.cities.bishkek.band;
     const ds = Object.entries(air.byDistrict).filter(([, r]) => r && (!r.fc || r.fc.kind === "nowx") && Array.isArray(r.pmH) && r.time);
     if (!ds.length) return 0;
