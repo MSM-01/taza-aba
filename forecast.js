@@ -12,7 +12,7 @@
     transfer: { bBg: [7.537, 10.596, 3.294, 0.016, 11.619], f: 0.8, lo: 0.35, hi: 1.6 }, _def: true };
   let C = DEF;
   /* коэффициенты обновляет GitHub Actions в репозитории Pages; с других хостов (Surge, приложения) берём их оттуда, иначе — локальную копию */
-  const PAGES = "https://lalalalallalalalalalala.github.io/taza-aba/forecast/coeffs.json", gj = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)));
+  const PAGES = "https://msm-01.github.io/taza-aba/forecast/coeffs.json", gj = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)));
   (/github\.io$/.test(location.hostname) ? gj("forecast/coeffs.json") : gj(PAGES).catch(() => gj("forecast/coeffs.json"))).then(j => { if (j && j.cities && j.updated !== C.updated) { C = j; reapply(); } }).catch(() => {});
   const fresh = () => Date.now() - Date.parse(C.updated) < 72 * 36e5;
   const L1 = x => Math.log(Math.max(0, x) + 1), ex1 = y => Math.max(0, Math.exp(y) - 1);
@@ -144,6 +144,7 @@
     sensRetryN++; setTimeout(() => { if (cityId() === c && !(air.sensors || []).length) loadAir(); }, sensRetryN === 1 ? 8000 : 30000);
   }
   window.tazaFcApply = apply;
+  window.tazaFcInfo = () => ({ C, fresh: fresh(), ageH: (Date.now() - Date.parse(C.updated)) / 36e5 });
   if (typeof saveAirCache === "function") { const o = saveAirCache; window.saveAirCache = function () { try { apply(); sensRetry(); } catch (e) { console.warn("forecast fc:", e.message); } return o.apply(this, arguments); }; }
   if (typeof srcLabel === "function") { const o = srcLabel; window.srcLabel = function (a, d) { const s0 = o(a, d), ns = a && a.fcNote === "nosens" && a.src === "model" ? " · " + T("noSens") : ""; const s = s0 + (a && a.fc && a.fc.kind !== "nowx" ? "" : ns);
     if (!a || !a.fc || a.src !== "model") return s;

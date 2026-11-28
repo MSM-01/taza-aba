@@ -1,5 +1,5 @@
 /* v45: «Скачать приложение» (#download) — Windows (Neutralino exe), Linux (.deb/.pkg.tar.zst/.tar.gz), Android, установка PWA. Файлы — ассеты GitHub Release, не в репозитории. */
-const DL = { tag: "app-v44", ver: "v44", base: "https://github.com/lalalalallalalalalalala/taza-aba/releases/download/app-v44/", rel: "https://github.com/lalalalallalalalalalala/taza-aba/releases/tag/app-v44",
+const DL = { tag: "app-v44", ver: "v44", base: "https://github.com/MSM-01/taza-aba/releases/download/app-v44/", rel: "https://github.com/MSM-01/taza-aba/releases/tag/app-v44",
   files: { exe: { n: "TazaAba.exe", mb: 10.9 }, zip: { n: "TazaAba-Windows-portable.zip", mb: 4.6 }, apk: { n: "TazaAba.apk", mb: 0.12 },
     deb: { n: "taza-aba_1.0.44-1_amd64.deb", mb: 3.6 }, debA: { n: "taza-aba_1.0.44-1_arm64.deb", mb: 3.6 }, pac: { n: "taza-aba-1.0.44-1-x86_64.pkg.tar.zst", mb: 3.8 }, pacA: { n: "taza-aba-1.0.44-1-aarch64.pkg.tar.zst", mb: 3.8 },
     tgz: { n: "TazaAba-linux-x64.tar.gz", mb: 4.4 }, tgzA: { n: "TazaAba-linux-arm64.tar.gz", mb: 4.4 } } };
