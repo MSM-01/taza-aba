@@ -1,0 +1,579 @@
+{
+ "title": "Taza Aba — open daily air-quality archive (city centres)",
+ "source": "Open-Meteo Air Quality API — CAMS model (Copernicus Atmosphere Monitoring Service)",
+ "license": "CC BY 4.0 (Open-Meteo); contains modified Copernicus Atmosphere Monitoring Service information",
+ "note": "Modelled values at the city centre point, not ground sensor measurements. Rows already written are never changed. Grid ~40 km (Kyrgyzstan).",
+ "units": {
+  "aqi": "US AQI (Open-Meteo)",
+  "pm2_5": "µg/m³",
+  "pm10": "µg/m³",
+  "no2": "µg/m³"
+ },
+ "whoGuidelinePm25_24h": 15,
+ "columns": [
+  "date",
+  "aqi_mean",
+  "aqi_max",
+  "pm2_5_mean",
+  "pm2_5_max",
+  "pm10_mean",
+  "no2_mean",
+  "hours_pm2_5_over_15",
+  "hours"
+ ],
+ "started": "2026-10-20",
+ "updated": "2026-10-30T02:08:49.123Z",
+ "cities": {
+  "bishkek": {
+   "name": {
+    "ru": "Бишкек",
+    "ky": "Бишкек",
+    "en": "Bishkek"
+   },
+   "country": "kg",
+   "lat": 42.8746,
+   "lon": 74.5698,
+   "file": "bishkek.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "naryn": {
+   "name": {
+    "ru": "Нарын",
+    "ky": "Нарын",
+    "en": "Naryn"
+   },
+   "country": "kg",
+   "lat": 41.4287,
+   "lon": 75.9911,
+   "file": "naryn.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "osh": {
+   "name": {
+    "ru": "Ош",
+    "ky": "Ош",
+    "en": "Osh"
+   },
+   "country": "kg",
+   "lat": 40.53,
+   "lon": 72.8,
+   "file": "osh.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "jalal": {
+   "name": {
+    "ru": "Джалал-Абад",
+    "ky": "Жалал-Абад",
+    "en": "Jalal-Abad"
+   },
+   "country": "kg",
+   "lat": 40.933,
+   "lon": 73,
+   "file": "jalal.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "karakol": {
+   "name": {
+    "ru": "Каракол",
+    "ky": "Каракол",
+    "en": "Karakol"
+   },
+   "country": "kg",
+   "lat": 42.49,
+   "lon": 78.39,
+   "file": "karakol.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "talas": {
+   "name": {
+    "ru": "Талас",
+    "ky": "Талас",
+    "en": "Talas"
+   },
+   "country": "kg",
+   "lat": 42.52,
+   "lon": 72.24,
+   "file": "talas.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "batken": {
+   "name": {
+    "ru": "Баткен",
+    "ky": "Баткен",
+    "en": "Batken"
+   },
+   "country": "kg",
+   "lat": 40.06,
+   "lon": 70.82,
+   "file": "batken.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "tokmok": {
+   "name": {
+    "ru": "Токмок",
+    "ky": "Токмок",
+    "en": "Tokmok"
+   },
+   "country": "kg",
+   "lat": 42.84,
+   "lon": 75.29,
+   "file": "tokmok.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "balykchy": {
+   "name": {
+    "ru": "Балыкчы",
+    "ky": "Балыкчы",
+    "en": "Balykchy"
+   },
+   "country": "kg",
+   "lat": 42.4571,
+   "lon": 76.1963,
+   "file": "balykchy.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "cholponata": {
+   "name": {
+    "ru": "Чолпон-Ата",
+    "ky": "Чолпон-Ата",
+    "en": "Cholpon-Ata"
+   },
+   "country": "kg",
+   "lat": 42.6417,
+   "lon": 77.0665,
+   "file": "cholponata.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "uchkun_naryn": {
+   "name": {
+    "ru": "Учкун (Нарынская обл.)",
+    "ky": "Учкун (Нарын обл.)",
+    "en": "Uchkun (Naryn Region)"
+   },
+   "country": "kg",
+   "lat": 41.3813,
+   "lon": 75.3594,
+   "file": "uchkun_naryn.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "kemin": {
+   "name": {
+    "ru": "Кемин",
+    "ky": "Кемин",
+    "en": "Kemin"
+   },
+   "country": "kg",
+   "lat": 42.7822,
+   "lon": 75.6895,
+   "file": "kemin.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "kajisay": {
+   "name": {
+    "ru": "Каджи-Сай",
+    "ky": "Кажы-Сай",
+    "en": "Kaji-Say"
+   },
+   "country": "kg",
+   "lat": 42.1379,
+   "lon": 77.1829,
+   "file": "kajisay.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "toktogul": {
+   "name": {
+    "ru": "Токтогул",
+    "ky": "Токтогул",
+    "en": "Toktogul"
+   },
+   "country": "kg",
+   "lat": 41.8719,
+   "lon": 72.9378,
+   "file": "toktogul.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "uzgen": {
+   "name": {
+    "ru": "Узген",
+    "ky": "Өзгөн",
+    "en": "Uzgen"
+   },
+   "country": "kg",
+   "lat": 40.7688,
+   "lon": 73.2987,
+   "file": "uzgen.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "kyzylkiya": {
+   "name": {
+    "ru": "Кызыл-Кия",
+    "ky": "Кызыл-Кыя",
+    "en": "Kyzyl-Kyya"
+   },
+   "country": "kg",
+   "lat": 40.26,
+   "lon": 72.1312,
+   "file": "kyzylkiya.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "razzakov": {
+   "name": {
+    "ru": "Раззаков",
+    "ky": "Раззаков",
+    "en": "Razzakov"
+   },
+   "country": "kg",
+   "lat": 39.8361,
+   "lon": 69.5312,
+   "file": "razzakov.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "sulukta": {
+   "name": {
+    "ru": "Сулюкта",
+    "ky": "Сүлүктү",
+    "en": "Sulyukta"
+   },
+   "country": "kg",
+   "lat": 39.9407,
+   "lon": 69.5712,
+   "file": "sulukta.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "kadamjay": {
+   "name": {
+    "ru": "Кадамжай",
+    "ky": "Кадамжай",
+    "en": "Kadamjay"
+   },
+   "country": "kg",
+   "lat": 40.1302,
+   "lon": 71.7288,
+   "file": "kadamjay.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "aidarken": {
+   "name": {
+    "ru": "Айдаркен",
+    "ky": "Айдаркен",
+    "en": "Aydarken"
+   },
+   "country": "kg",
+   "lat": 39.9464,
+   "lon": 71.3424,
+   "file": "aidarken.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "bazarkorgon": {
+   "name": {
+    "ru": "Базар-Коргон",
+    "ky": "Базар-Коргон",
+    "en": "Bazar-Korgon"
+   },
+   "country": "kg",
+   "lat": 41.0349,
+   "lon": 72.7429,
+   "file": "bazarkorgon.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "kerben": {
+   "name": {
+    "ru": "Кербен",
+    "ky": "Кербен",
+    "en": "Kerben"
+   },
+   "country": "kg",
+   "lat": 41.4896,
+   "lon": 71.7546,
+   "file": "kerben.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "karakul": {
+   "name": {
+    "ru": "Кара-Куль",
+    "ky": "Кара-Көл",
+    "en": "Kara-Kul"
+   },
+   "country": "kg",
+   "lat": 41.6316,
+   "lon": 72.6718,
+   "file": "karakul.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "mailuusuu": {
+   "name": {
+    "ru": "Майлуу-Суу",
+    "ky": "Майлуу-Суу",
+    "en": "Mailuu-Suu"
+   },
+   "country": "kg",
+   "lat": 41.2457,
+   "lon": 72.4508,
+   "file": "mailuusuu.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "tashkumyr": {
+   "name": {
+    "ru": "Таш-Кумыр",
+    "ky": "Таш-Көмүр",
+    "en": "Tash-Kumyr"
+   },
+   "country": "kg",
+   "lat": 41.3453,
+   "lon": 72.2215,
+   "file": "tashkumyr.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "kochkorata": {
+   "name": {
+    "ru": "Кочкор-Ата",
+    "ky": "Кочкор-Ата",
+    "en": "Kochkor-Ata"
+   },
+   "country": "kg",
+   "lat": 41.0354,
+   "lon": 72.4834,
+   "file": "kochkorata.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "kokjangak": {
+   "name": {
+    "ru": "Кок-Жангак",
+    "ky": "Көк-Жаңгак",
+    "en": "Kok-Zhangak"
+   },
+   "country": "kg",
+   "lat": 41.0309,
+   "lon": 73.1979,
+   "file": "kokjangak.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "shamaldysay": {
+   "name": {
+    "ru": "Шамалды-Сай",
+    "ky": "Шамалды-Сай",
+    "en": "Shamaldy-Say"
+   },
+   "country": "kg",
+   "lat": 41.1987,
+   "lon": 72.1802,
+   "file": "shamaldysay.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "karasuu": {
+   "name": {
+    "ru": "Кара-Суу",
+    "ky": "Кара-Суу",
+    "en": "Kara-Suu"
+   },
+   "country": "kg",
+   "lat": 40.7069,
+   "lon": 72.8799,
+   "file": "karasuu.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "nookat": {
+   "name": {
+    "ru": "Ноокат",
+    "ky": "Ноокат",
+    "en": "Nookat"
+   },
+   "country": "kg",
+   "lat": 40.2657,
+   "lon": 72.6178,
+   "file": "nookat.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "gulcha": {
+   "name": {
+    "ru": "Гульча",
+    "ky": "Гүлчө",
+    "en": "Gulcha"
+   },
+   "country": "kg",
+   "lat": 40.3118,
+   "lon": 73.4438,
+   "file": "gulcha.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "karabalta": {
+   "name": {
+    "ru": "Кара-Балта",
+    "ky": "Кара-Балта",
+    "en": "Kara-Balta"
+   },
+   "country": "kg",
+   "lat": 42.8011,
+   "lon": 73.8523,
+   "file": "karabalta.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "kant": {
+   "name": {
+    "ru": "Кант",
+    "ky": "Кант",
+    "en": "Kant"
+   },
+   "country": "kg",
+   "lat": 42.8888,
+   "lon": 74.8501,
+   "file": "kant.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "kaindy": {
+   "name": {
+    "ru": "Каинды",
+    "ky": "Кайыңды",
+    "en": "Kaindy"
+   },
+   "country": "kg",
+   "lat": 42.8271,
+   "lon": 73.6784,
+   "file": "kaindy.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "belovodskoe": {
+   "name": {
+    "ru": "Беловодское",
+    "ky": "Беловодск",
+    "en": "Belovodskoe"
+   },
+   "country": "kg",
+   "lat": 42.8319,
+   "lon": 74.0969,
+   "file": "belovodskoe.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "sokuluk": {
+   "name": {
+    "ru": "Сокулук (село)",
+    "ky": "Сокулук (айыл)",
+    "en": "Sokuluk (village)"
+   },
+   "country": "kg",
+   "lat": 42.8565,
+   "lon": 74.2983,
+   "file": "sokuluk.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "aravan": {
+   "name": {
+    "ru": "Араван (село)",
+    "ky": "Араван (айыл)",
+    "en": "Aravan (village)"
+   },
+   "country": "kg",
+   "lat": 40.5115,
+   "lon": 72.4998,
+   "file": "aravan.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "shopokov": {
+   "name": {
+    "ru": "Шопоков",
+    "ky": "Шопоков",
+    "en": "Shopokov"
+   },
+   "country": "kg",
+   "lat": 42.8575,
+   "lon": 74.342,
+   "file": "shopokov.csv",
+   "days": 1429,
+   "first": "2022-12-01",
+   "last": "2026-10-29"
+  },
+  "kochkor": {
+   "name": {
+    "ru": "Кочкор",
+    "ky": "Кочкор",
+    "en": "Kochkor"
+   },
+   "country": "kg",
+   "lat": 42.2132,
+   "lon": 75.7541,
+   "file": "kochkor.csv",
+   "days": 11,
+   "first": "2026-10-19",
+   "last": "2026-10-29"
+  }
+ },
+ "backfill": {
+  "from": "2022-12-01",
+  "at": "2026-10-20",
+  "note": "History before the archive start was loaded once from the Open-Meteo CAMS archive."
+ }
+}

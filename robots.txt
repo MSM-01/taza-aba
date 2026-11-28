@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lalalalallalalalalalala.github.io/taza-aba/sitemap.xml

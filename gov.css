@@ -1,0 +1,221 @@
+/* «Для мэрии и государства» */
+.gv-acts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.gv-acts .btn{flex:0 1 auto}
+.gv-banner .gv-bh{display:flex;gap:12px;align-items:center}
+.gv-banner h3{margin:0 0 4px}
+.gv-pin{flex:0 0 auto;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:800;font-size:18px}
+.gv-meas{margin:6px 0 8px;padding-left:20px}
+.gv-meas li{margin:3px 0}
+.gv-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.gv-k{display:flex;flex-direction:column;gap:6px;margin:0}
+.gv-k small{color:var(--muted,#667);line-height:1.25}
+.gv-k b{font-size:22px}
+.gv-k .gv-chip{align-self:flex-start;font-size:18px;padding:4px 12px}
+.gv-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.gv-t{width:100%;border-collapse:collapse;font-size:14px}
+.gv-t th,.gv-t td{padding:6px 6px;text-align:left;border-bottom:1px solid rgba(127,127,127,.18);white-space:nowrap}
+.gv-t td:nth-child(2){white-space:normal;min-width:110px}
+.gv-t th{font-size:12px;opacity:.75}
+.gv-chip{display:inline-block;min-width:34px;text-align:center;padding:2px 7px;border-radius:999px;color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.gv-pri{padding-left:22px;margin:8px 0}
+.gv-pri li{margin:0 0 12px}
+.gv-pr{display:flex;justify-content:space-between;gap:8px}
+.gv-pp{font-weight:700;white-space:nowrap}
+.gv-bar{height:7px;border-radius:5px;background:rgba(127,127,127,.18);margin:4px 0 6px;overflow:hidden}
+.gv-bar i{display:block;height:100%;background:linear-gradient(90deg,#e6b800,#e05a2b)}
+.gv-ms{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gv-m{font-size:12px;padding:3px 8px;border-radius:999px;background:rgba(127,127,127,.14)}
+.gv-mHeat{background:rgba(224,90,43,.16)}.gv-mBus{background:rgba(52,120,220,.16)}.gv-mTree{background:rgba(47,191,113,.18)}
+.gv-f summary{cursor:pointer;font-weight:700}
+.gv-map{height:260px;border-radius:12px;margin-top:10px}
+.gv-pol p{line-height:1.5}
+.gv-pitch ul{padding-left:20px}.gv-pitch li{margin:5px 0}
+.gv-print-h{display:none}
+html[data-theme="dark"] .gv-t th,html[data-theme="dark"] .gv-t td{border-color:rgba(255,255,255,.1)}
+@media print{
+  .topbar,.tabbar,.gv-noprint,#modal,.toast,.foot,.gs-pop{display:none!important}
+  .gv-print-h{display:block;margin-bottom:8px}
+  body,html{background:#fff!important;color:#000!important}
+  .view,main{margin:0!important;padding:0!important;max-width:none!important}
+  .card{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid;background:#fff!important;color:#000!important}
+  .gv-tw{overflow:visible}
+  .gv-chip,.gv-pin,.gv-bar i,.tf-bar span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:#000}
+}
+.gv-grid{background:rgba(56,189,248,.13);border-radius:10px;padding:8px 10px}
+.card svg.gv-svg,svg.gv-svg{width:100%!important;max-width:560px!important;height:auto!important;display:block;margin:6px 0}
+.gv-svt{font-size:10px;fill:var(--muted,#5b6775)}
+html[data-theme="dark"] .gv-svt{fill:#aab6c3}
+.gv-up{color:#c0392b}.gv-dn{color:#1e8a5a}
+html[data-theme="dark"] .gv-up{color:#ff8a7a}html[data-theme="dark"] .gv-dn{color:#6fe0a8}
+.gv-wt td:nth-child(2){min-width:0}
+.gv-win h4{margin:12px 0 4px}
+.gv-qr{display:none}
+@media print{
+  .gv-print-h{display:flex!important;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .gv-qr{display:flex;align-items:center;gap:8px;margin:0;font-size:11px}
+  .gv-qr img{width:76px;height:76px}
+  .gv-svg rect{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .gv-svt{fill:#333!important}
+}
+/* v29: памятка на 1 страницу (#govbrief) */
+.gb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.gb-head h1{margin:0 0 4px}
+.gb-qr{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted,#5b6775);flex:0 0 auto}
+.gb-qr img{width:72px;height:72px;background:#fff;border-radius:8px;padding:3px}
+.gb-s{margin-bottom:10px}
+.gb-s h3{margin:0 0 8px}
+.gb-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px}
+.gb-k>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gb-k small{color:var(--muted,#667);line-height:1.25}
+.gb-k b{font-size:20px}
+.gb-k .gv-chip{align-self:flex-start;font-size:16px;padding:3px 11px}
+.gb-top,.gb-m{padding-left:22px;margin:4px 0 6px}
+.gb-top li,.gb-m li{margin:4px 0;line-height:1.4}
+.gb-data{margin-top:6px}
+@media (max-width:520px){.gb-qr{display:none}}
+@media print{
+  .v-govbrief{font-size:11.5px;line-height:1.3}
+  .v-govbrief h1{font-size:18px;margin:0 0 2px}
+  .v-govbrief .sub{font-size:11px;margin:0 0 6px}
+  .v-govbrief h3{font-size:13px;margin:0 0 4px}
+  .v-govbrief .card{padding:7px 10px!important;margin:0 0 6px!important;border-radius:6px}
+  .v-govbrief .small{font-size:10px}
+  .v-govbrief .gv-meas,.v-govbrief .gb-top,.v-govbrief .gb-m{margin:2px 0 3px}
+  .v-govbrief .gv-meas li,.v-govbrief .gb-top li,.v-govbrief .gb-m li{margin:1px 0}
+  .v-govbrief .gb-k{grid-template-columns:repeat(4,1fr);gap:6px}
+  .v-govbrief .gb-qr{display:flex!important}
+  .v-govbrief .gb-qr img{width:64px;height:64px}
+  .v-govbrief .gv-grid{background:none;padding:0}
+  .v-govbrief .gv-m,.v-govbrief .gb-s{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.gv-acts a.btn{text-decoration:none}
+/* v30: открытый архив по дням */
+.gv-ar .gv-svg{max-width:640px!important}
+html[data-theme="dark"] .gv-arl{stroke:#7DD3FC}html[data-theme="dark"] .gv-ars{stroke:#E0F2FE}
+.gv-ar button[disabled]{opacity:.5;cursor:default}
+/* v30: газетный вариант памятки (кыргызча, A5) */
+.gz-hint{max-width:680px}
+.gz-sheet{max-width:560px;background:var(--paper,#fff);border:1px solid var(--line,rgba(127,127,127,.25));border-radius:14px;padding:16px 18px;margin:8px 0 16px;box-shadow:var(--shadow,none)}
+.gz-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:3px solid #38BDF8;padding-bottom:8px;margin-bottom:10px}
+.gz-head h1{margin:0 0 3px;font-size:22px;line-height:1.2}
+.gz-head .sub{margin:0}
+.gz-qr img{width:64px;height:64px}
+.gz-s{margin:0 0 10px}
+.gz-s h3{margin:0 0 6px;font-size:15px}
+.gz-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gz-k>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gz-k small{color:var(--muted,#667);line-height:1.25}
+.gz-k b{font-size:19px}
+.gz-k .gv-chip{align-self:flex-start;font-size:16px;padding:3px 11px}
+.gz-t{width:100%;border-collapse:collapse;font-size:13px}
+.gz-t td{padding:4px 5px;border-bottom:1px solid rgba(127,127,127,.18);vertical-align:top;line-height:1.35}
+.gz-t td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;width:1%}
+.gz-sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.gz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gz-two ul{margin:0;padding-left:18px}.gz-two li{margin:2px 0;line-height:1.38;font-size:13.5px}
+.gz-f{border-top:1px solid var(--line,rgba(127,127,127,.25));padding-top:6px}
+.gz-f p{margin:2px 0}
+@media (max-width:520px){.gz-sheet{padding:12px}.gz-two{grid-template-columns:1fr}.gz-head h1{font-size:19px}.gz-qr{display:none}}
+html[data-theme="dark"] .gz-sheet{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .gz-t td{border-color:rgba(255,255,255,.1)}
+@page gazeta{size:A5 portrait;margin:8mm}
+@media print{
+  .v-gazeta .gz-sheet{page:gazeta;max-width:none;border:0!important;border-radius:0;padding:0;margin:0;box-shadow:none;background:#fff!important;color:#000!important;font-size:10.6px;line-height:1.3}
+  .v-gazeta .gz-head{border-bottom-color:#38BDF8;padding-bottom:4px;margin-bottom:5px}
+  .v-gazeta .gz-head h1{font-size:17px}
+  .v-gazeta .sub{font-size:9px}
+  .v-gazeta .gz-s{margin:0 0 7px}
+  .v-gazeta .gz-s h3{font-size:12.5px;margin:0 0 3px}
+  .v-gazeta .gz-k b{font-size:14px}
+  .v-gazeta .gz-k .gv-chip{font-size:12px;padding:1px 8px}
+  .v-gazeta .gz-t{font-size:10.2px}
+  .v-gazeta .gz-t td{padding:2px 3px;border-color:#ccc}
+  .v-gazeta .small{font-size:8.8px}
+  .v-gazeta .gz-qr{display:flex!important}
+  .v-gazeta .gz-qr img{width:54px;height:54px}
+  .v-gazeta .gz-two{grid-template-columns:1fr 1fr!important;gap:8px}
+  .v-gazeta .gz-two li{font-size:inherit}
+  .v-gazeta .gz-sw,.v-gazeta .gz-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media print{.app{padding:0!important;margin:0!important;max-width:none!important}}
+/* v47: тот же период в прошлые годы */
+.gv-my{margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.gv-my h4{margin:0 0 6px;font-size:1rem}
+.gv-my .gv-t td:not(:first-child),.gv-my .gv-t th:not(:first-child){text-align:right}
+.gv-my tr.gv-my-cur td{font-weight:700;background:color-mix(in srgb,var(--accent,#0ea5e9) 12%,transparent)}
+.gv-my .gv-t th{white-space:normal;vertical-align:bottom;font-size:.82rem}.gv-my .gv-t td{white-space:nowrap}
+.gv-my .gv-tw{max-width:640px}
+/* v72: зоны модели вместо рейтинга одинаковых районов */
+.gv-zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:8px 0 10px}
+.gv-zone{border:1px solid rgba(127,127,127,.2);border-left:6px solid #999;border-radius:12px;padding:10px 12px;min-width:0}
+.gv-zh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.gv-zs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 6px}
+.gv-zs>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.gv-zs small{font-size:11px;opacity:.75;line-height:1.2}
+.gv-zs .gv-chip{align-self:flex-start}
+.gv-zone p{margin:4px 0 0;overflow-wrap:anywhere}
+.gv-zall summary{cursor:pointer;font-weight:700;margin:4px 0 8px}
+.gv-zex{margin:2px 0 0;overflow-wrap:anywhere}
+html[data-theme="dark"] .gv-zone{border-color:rgba(255,255,255,.12)}
+@media print{.gv-zall:not([open]){display:none}}
+/* v74: «Модель и датчики сейчас» — таблица помещается в 390 px */
+.gv-sens .gv-t td:nth-child(2){min-width:0}
+.gv-sens .gv-t td:first-child{white-space:normal}
+.gv-sens .gv-t th{white-space:normal;vertical-align:bottom}
+.gv-sens .gv-t td:not(:first-child),.gv-sens .gv-t th:not(:first-child){text-align:right;padding-left:4px;padding-right:4px}
+.gv-sens .gv-tw{max-width:640px}
+.gb-sens,.gb-div,.gz-hr,.gz-tn{margin-top:4px}
+.gb-tn{margin:0 0 4px}
+.gb-hr{margin:0 0 6px}
+.gb-div[hidden],.gz-div[hidden]{display:none}
+.gz-div{margin-top:3px}
+
+/* v75: датчики/модель по часам суток */
+.gv-dv{margin-top:12px;padding-top:10px;border-top:1px solid rgba(127,127,127,.18)}
+.gv-dv h4{margin:0 0 4px;font-size:1rem}
+.gv-dvs{fill:#d4572a;background:#d4572a}.gv-dvm{fill:#8a96a3;background:#8a96a3}
+.gv-dvg{stroke:rgba(127,127,127,.22);stroke-width:1}
+html[data-theme="dark"] .gv-dvs{fill:#ff8a65;background:#ff8a65}html[data-theme="dark"] .gv-dvm{fill:#9aa7b4;background:#9aa7b4}
+.gv-dvl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:2px 0 6px}
+.gv-dvl span{display:inline-flex;align-items:center;gap:6px}.gv-dvl i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.gv-dvp{margin:4px 0 6px;padding-left:18px}.gv-dvp li{margin:2px 0}
+.gv-dv details{margin:6px 0}.gv-dv summary{cursor:pointer}
+.gv-dv .gv-t td,.gv-dv .gv-t th{text-align:right}.gv-dv .gv-t td:first-child,.gv-dv .gv-t th:first-child{text-align:left}
+@media print{.gv-dvs{fill:#d4572a!important}.gv-dvm{fill:#8a96a3!important}}
+/* v77: печать памятки A4 и листа A5 — шкала шрифтов polish.css (html body h1/h3/.sub/.small/td с !important) перебивала размеры для печати,
+   а в тёмной теме заголовки печатались светло-серыми на белом. Лист A5 из-за этого выходил на 2 страницы. */
+@media print{
+  html body .v-govbrief{--c-text:#111;--c-muted:#4a4f55;--muted:#4a4f55;--walnut:#111;--text:#111;color:#111!important}
+  html body .v-govbrief :is(h1,h2,h3,h4){color:#111!important}
+  html body .v-govbrief :is(.muted,.small,small,.sub){color:#4a4f55!important}
+  html body .v-govbrief h1{font-size:18px!important;line-height:1.15!important}
+  html body .v-govbrief .sub{font-size:11px!important;line-height:1.3!important}
+  html body .v-govbrief h3{font-size:13px!important;line-height:1.25!important}
+  html body .v-govbrief :is(.small,small){font-size:10px!important;line-height:1.3!important}
+  html body .v-govbrief td{font-size:inherit}
+  html body .v-gazeta .gz-head h1{font-size:17px!important}
+  html body .v-gazeta .sub{font-size:9px!important}
+  html body .v-gazeta .gz-s h3{font-size:12.5px!important}
+  html body .v-gazeta :is(.small,small){font-size:8.8px!important}
+  html body .v-gazeta .gz-t td{font-size:10.2px!important;line-height:1.3!important}
+  html:root body,html:root[data-theme] body{background:#fff!important;background-image:none!important}
+  html body .v-govbrief a{color:#111!important}
+  html body .v-govbrief .card,html body .v-govbrief .gb-s{background:#fff!important;background-image:none!important;border:1px solid #ccc!important;box-shadow:none!important}
+  html body .v-govbrief .gv-m{color:#111!important;background:#eef0f2!important;border:1px solid #d5d9de}
+}
+.gv-cov .gv-t td:first-child{white-space:normal}
+.gv-cov .gv-t td:last-child,.gv-cov .gv-t th:last-child{text-align:right}
+.gv-cov .gv-tw{max-width:640px}
+/* v86: карта покрытия датчиками */
+.gv-covmap{height:300px}
+.gv-cov h4{margin:14px 0 4px}
+.gv-covlg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+.gv-covlg span{display:inline-flex;align-items:center;gap:6px}
+.gv-covlg i{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%}
+.gv-covlg .gv-lm{background:#2f9e6e;border:1.5px solid #14532d}
+.gv-covlg .gv-lu{background:#fff;border:2px dashed #b45309}
+.gv-covlg .gv-lp{width:8px;height:8px;background:#111827;border:1.5px solid #fff;box-shadow:0 0 0 4px rgba(47,158,110,.3)}
+
+/* v96: почасовой прогноз на завтра в карточке «Прогноз смога» */
+.gv-hr{margin:10px 0 4px}.gv-hr h4{margin:6px 0 2px}.gv-hr .gv-hrs{margin:4px 0}.gv-hr svg.gv-hrsvg{max-width:520px!important}

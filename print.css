@@ -1,0 +1,101 @@
+/* v79: печать любого раздела (Ctrl+P / «Отчёт PDF») — всегда тёмный текст на белом, в любой теме и любом дизайне.
+   Раньше правило печати было только у памятки (.v-govbrief, v77): #gov в тёмной теме печатался тёмными карточками
+   с почти невидимым текстом и светлыми заголовками на белом, #history — целиком тёмной страницей с меню. */
+@media print{
+  @page{margin:12mm}
+  html:root,html:root[data-theme],html:root[data-theme][data-accent]{color-scheme:light;
+    --wool:#fff!important;--wool-2:#f4f4f2!important;--cream:#fff!important;--paper:#fff!important;--card:#fff!important;
+    --walnut:#111!important;--walnut-2:#333!important;--ink:#111!important;--forest:#111!important;--forest-2:#1F5A3D!important;--text:#111!important;--c-text:#111!important;
+    --muted:#4a4f55!important;--c-muted:#4a4f55!important;--line:#cfd3d6!important;
+    --leaf-soft:#eef5ec!important;--teal-soft:#eef5f6!important;--saffron-soft:#eef6fb!important;--sun-soft:#eef6fb!important;--green-100:#eef5ec!important;
+    --shadow:none!important;--shadow-lg:none!important;background:#fff!important}
+  html:root body,html:root[data-theme] body,html:root[data-theme][data-accent] body{background:#fff!important;background-image:none!important;color:#111!important}
+  html:root body::before,html:root body::after{display:none!important}
+  html body :is(.topbar,.tabbar,.foot,.toast,#modal,.gs-pop,.skip,.gv-noprint,.hr-dock){display:none!important}
+  html body :is(.app,main,.view){background:transparent!important;box-shadow:none!important}
+  html[data-theme] body :is(.card,.fday,.stat,.opt,.gcard,.route,.tip,.quick a,.h-pol,.h-card,.h-kpi,details,.gv-zone,.gv-my,.hero,.hr,.hr-card,.hr-in,.src-ag,select,input){background:#fff!important;background-image:none!important;color:#111!important;border-color:#cfd3d6!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html[data-theme] body :is(.card,.fday,.stat,.gcard,.h-pol){break-inside:avoid}
+  html[data-theme] body :is(.card,.fday,.stat,.gcard,.route,.tip)::before{display:none!important}
+  html[data-theme] body :is(h1,h2,h3,h4,h5,figcaption,th,td,li,p,label,dt,dd,b,strong,legend,summary){color:#111!important}
+  html[data-theme] body :is(.muted,.small,small,.sub,.note){color:#4a4f55!important}
+  html[data-theme] body a{color:#1a3d6e!important}
+  html[data-theme] body :is(button,.btn,.chip-btn){background:#fff!important;color:#111!important;border:1px solid #cfd3d6!important;box-shadow:none!important}
+  html[data-theme] body :is(.gv-chip,.gv-pin,.gv-bar i,.tf-bar span,.h-bar,.lvl,.aqi-badge){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html[data-theme] body svg text{fill:#333}
+}
+/* тёмная тема: прочие тёмные плашки (главная, советы) — прозрачный фон; цветные шкалы и значки AQI (инлайн-цвет, .chip, .lv-sw, полосы) не трогаем */
+@media print{
+  html[data-theme="dark"] body main :not([style*="background"]):not([style*="--"]):not(.h-cat):not(.gv-chip):not(.gv-pin):not(.gv-bar i):not(.tf-bar span):not(.chip):not(.lv-sw):not(.h-bar):not(.lvl):not(.aqi-badge):not([class*="bar"]):not([class*="seg"]):not([class*="dot"]):not(svg *){background-color:transparent!important}
+  html[data-theme="dark"] body main :is(.hr-pill,.hr-chip,.pol-main,.eco-hg-t){background-image:none!important;color:#111!important}
+}
+@media print{html[data-theme] body .h-cat :is(b,span){color:#fff!important}}
+@media print{html[data-theme="dark"] body main :is(.v,em):not([style]){color:#111!important}}
+/* v81: главная в печати — только сводка воздуха (AQI района, ответ помощника, риск вечернего смога, источники, загрязнители, совет, прогноз и часы).
+   Кнопки «Поделиться», выбор/поиск района, «Маршрут от меня», вопросы-чипы и поле ввода, быстрые действия, ссылки-баннеры — на бумаге бесполезны. */
+@media print{
+  html body .home-grid :is(.share-row,#districtSel,.d-search,.eco-homego,.hr-chips,.hr-in,.hr-sky,.aq-sky,.hist-link,.quick,.card.tip,details.lv-details),
+  html body .home-grid h2:has(+ .quick),html body .view :is(.dl-home){display:none!important}
+  html body .home-grid{display:block!important}
+  html body .home-grid>.col{width:auto!important;max-width:none!important}
+  html body .home-grid :is(.hero,.hr,.hr-card,.ev-card,.src-card,.pol-card,.advice-card,.forecast){margin-bottom:8px!important}
+  html body .home-grid :is(.hero,.hr,.hr-card){min-height:0!important;padding-bottom:12px!important}
+  html body .home-grid .bars>div,html body .home-grid .aq-scale *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html body main:has(.home-grid),html body .view:has(>.home-grid){padding-top:0!important;margin-top:0!important}
+  html body .home-grid .hr{padding:6px 0!important}
+  html body .home-grid .hr-head{margin-bottom:6px!important}
+  html[data-theme] body .home-grid .pol-card{break-inside:auto}
+  html body .home-grid :is(.pol-row,.pol-main){break-inside:avoid}
+  html body .home-grid h2{break-after:avoid}
+  html body .view:has(>.home-grid){zoom:.8}
+}
+/* v81: текст цвета категории AQI на бумаге (белый фон) — тёмные оттенки в любой теме, как в светлой на экране (a11y.css v80 действует только @media screen;
+   в печати «100 · Умеренно» жёлтым по белому было ~1,9:1) */
+@media print{
+html body :is(span,div,b,em,small,strong,i,a)[style^="color:#2fbf71"],html body :is(span,div,b,em,small,strong,i,a)[style*=";color:#2fbf71"],html body :is(span,div,b,em,small,strong,i,a)[style*="; color:#2fbf71"]{color:#17703f!important}
+html body :is(span,div,b,em,small,strong,i,a)[style^="color:#e6b800"],html body :is(span,div,b,em,small,strong,i,a)[style*=";color:#e6b800"],html body :is(span,div,b,em,small,strong,i,a)[style*="; color:#e6b800"]{color:#7a6100!important}
+html body :is(span,div,b,em,small,strong,i,a)[style^="color:#e3b505"],html body :is(span,div,b,em,small,strong,i,a)[style*=";color:#e3b505"],html body :is(span,div,b,em,small,strong,i,a)[style*="; color:#e3b505"]{color:#7a6100!important}
+html body :is(span,div,b,em,small,strong,i,a)[style^="color:#ff8a3d"],html body :is(span,div,b,em,small,strong,i,a)[style*=";color:#ff8a3d"],html body :is(span,div,b,em,small,strong,i,a)[style*="; color:#ff8a3d"]{color:#a3460b!important}
+html body :is(span,div,b,em,small,strong,i,a)[style^="color:#e5484d"],html body :is(span,div,b,em,small,strong,i,a)[style*=";color:#e5484d"],html body :is(span,div,b,em,small,strong,i,a)[style*="; color:#e5484d"]{color:#b4232a!important}
+}
+/* v93: печать #gov целиком — было 8 страниц A4 с большими пустотами: большие карточки (таблицы, графики) целиком переносились на новую
+   страницу (break-inside:avoid), а 5-я плашка KPI одна уезжала на 2-ю страницу. Теперь большие карточки могут делиться между страницами
+   (не разрываются строки таблиц, графики и заголовок с началом карточки), 5 KPI — в один ряд, масштаб 0,85. Содержание не меняется. */
+@media print{
+  html body .view:has(>.gv-print-h){zoom:.85}
+  html[data-theme] body .view:has(>.gv-print-h) .card{break-inside:auto;margin-bottom:8px!important}
+  html[data-theme] body .view:has(>.gv-print-h) :is(.gv-k,.gv-zone,tr,svg,figure,.gv-bh,li,.gv-dvl,.gv-covlg,.gv-dv){break-inside:avoid}
+  html body .view:has(>.gv-print-h) :is(h2,h3,h4,thead){break-after:avoid}
+  html body .view:has(>.gv-print-h) thead{display:table-header-group}
+  html body .view:has(>.gv-print-h) .gv-kpis{grid-template-columns:repeat(5,1fr)!important;gap:6px!important;margin-bottom:8px!important}
+  html body .view:has(>.gv-print-h) .gv-k{padding:8px!important}
+}
+/* v94: «Где не хватает датчиков» — если раскрыт полный список районов без измерений, в печати он компактный, в 2 колонки
+   (строка: район · застройка · км), а дублирующая таблица «первые 8» скрыта. Содержание и порядок те же. */
+@media print{
+  html body .gv-cov:has(>.gv-zall[open])>.gv-tw{display:none!important}
+  html body .gv-cov>.gv-zall[open]>.gv-tw{max-width:none!important;column-count:2;column-gap:20px;column-rule:1px solid #cfd3d6}
+  html body .gv-cov>.gv-zall[open] :is(table,tbody){display:block!important;width:100%}
+  html body .gv-cov>.gv-zall[open] thead{display:block!important;break-after:avoid}
+  html body .gv-cov>.gv-zall[open] tr{display:grid!important;grid-template-columns:minmax(0,1fr) 7.5em 4.2em;gap:0 6px;break-inside:avoid}
+  html body .gv-cov>.gv-zall[open] :is(th,td):nth-child(2){text-align:left!important}
+  html body .gv-cov>.gv-zall[open] :is(th,td){padding:1px 2px!important;font-size:10.5px!important;line-height:1.25;white-space:normal!important;min-width:0!important;overflow-wrap:anywhere}
+  html body .gv-cov>.gv-zall[open] summary{margin:2px 0 4px!important;list-style:none}
+  html body .gv-cov>.gv-zall[open] summary::-webkit-details-marker{display:none}
+}
+
+/* v95: тёмная тема в печати — светлые цвета экрана на белой бумаге давали 2,0–2,5:1 (pr95.js, WCAG):
+   «живые данные · ЧЧ:ММ» в плашке главной и уровень «риска вечернего смога» (.ev-v). На бумаге — тёмные варианты того же цвета (≥ 5:1). */
+@media print{
+  html[data-theme] body .hr-pill b.live{color:#17784e!important}
+  html[data-theme] body .ev-v{color:#17784e!important}
+  html[data-accent="blue"][data-theme] body .ev-0 .ev-v{color:#185a8a!important}
+  html[data-theme] body .ev-1 .ev-v{color:#8f5600!important}
+  html[data-theme] body .ev-2 .ev-v{color:#c42b33!important}
+}
+/* v98: #traffic в печати — кнопки подложки «Схема/Спутник/Гибрид» и масштаб карты на бумаге не нужны; подписи пробок «+N мин» — тёмным на белом (в тёмной теме были 1,8:1) */
+@media print{
+  html body :is(.bm-ctl,.leaflet-control-zoom,.leaflet-control-layers){display:none!important}
+  html[data-theme] body :is(.tf-jamlab,.tfe-pill){background:#fff!important;color:#111!important;border:1px solid #888!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html[data-theme] body :is(.tf-jamlab,.tfe-pill) :is(b,i){color:#111!important}
+  html[data-theme] body :is(.tf-jamlab,.tfe-pill) i{color:#a3122a!important}
+}
