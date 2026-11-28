@@ -1,0 +1,22 @@
+/* Вариант B · «Ночной Бишкек»: чёрный графит, кислотный лайм, крупные цифры. Жёстко и по-спортивному. */
+:root,html[data-theme]{--c-radius:6px;--c-radius-sm:4px;--c-font:"Inter",system-ui,sans-serif;--c-head:"Montserrat","Inter",system-ui,sans-serif}
+html[data-theme="dark"]{--c-bg:#08090A;--c-sidebar:#0C0D0F;--c-surface:#111315;--c-surface-2:#1A1D20;--c-line:#2A2E33;--c-text:#F4F6F0;--c-muted:#8E958A;--c-accent:#C6FF3D;--c-accent-ink:#D9FF7A;--c-accent-soft:#1E2A0A;--c-on-accent:#0B1200;--c-link:#C6FF3D}
+html[data-theme="light"]{--c-bg:#F3F4EE;--c-sidebar:#fff;--c-surface:#fff;--c-surface-2:#E9EBE0;--c-line:#14161A;--c-text:#0B0C0E;--c-muted:#5A6054;--c-accent:#3D6B00;--c-accent-ink:#2D5000;--c-accent-soft:#E3F2BE;--c-on-accent:#fff;--c-link:#3D6B00}
+html body :is(h1,h2,h3,.brand-name){text-transform:uppercase;letter-spacing:.01em!important;font-weight:800!important}
+html body h1{font-size:30px!important}
+html body .aq-num{font-weight:900!important;letter-spacing:-.06em!important}
+html body .card,html body .stat{border-width:1px!important;border-radius:6px!important}
+html body .btn:not(.ghost){background:var(--c-accent)!important;color:var(--c-on-accent)!important;border:0!important;border-radius:4px!important;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+html body .topbar{background:var(--c-bg)!important;border-bottom:1px solid var(--c-accent)}
+html body nav.tabbar{border-radius:8px!important;background:var(--c-surface)!important}
+html body nav.tabbar a.active{color:var(--c-accent)!important}
+html body .brand-name{color:var(--c-accent)!important}
+/* усиление: чёрная карточка, лаймовая рамка, огромная цифра */
+html body .hero.aq-p{background:#000!important;border:1px solid var(--c-accent)!important;border-radius:6px!important}
+html body .aq-A .aq-sky{display:none}
+html body .aq-num{font-size:104px!important;color:var(--c-accent)!important}
+html[data-theme="light"] body .aq-num{color:#0B0C0E!important}
+html body .aq-lvl b{font-size:19px!important;line-height:1.15;text-transform:uppercase;overflow-wrap:normal}
+html body .card{border-color:var(--c-line)!important}
+html body .eco-homego{background:var(--c-accent)!important;color:var(--c-on-accent)!important;border:0!important}
+html body .eco-homego *{color:var(--c-on-accent)!important}

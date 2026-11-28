@@ -1,0 +1,19 @@
+/* Вариант C · «Кыргызстан»: цвета флага — красный и золотой, тёплый фон. Государственно и узнаваемо. */
+:root,html[data-theme]{--c-radius:14px;--c-radius-sm:10px;--c-font:"Inter","Manrope",system-ui,sans-serif;--c-head:"Montserrat","Inter",system-ui,sans-serif}
+html[data-theme="light"]{--c-bg:#FBF6EC;--c-sidebar:#fff;--c-surface:#FFFDF8;--c-surface-2:#F5EBD6;--c-line:#EBDDBF;--c-text:#2A1215;--c-muted:#7A6258;--c-accent:#C8102E;--c-accent-ink:#A00D25;--c-accent-soft:#FBE3E6;--c-on-accent:#fff;--c-link:#C8102E}
+html[data-theme="dark"]{--c-bg:#150C0D;--c-sidebar:#1A0F11;--c-surface:#211416;--c-surface-2:#2B1B1E;--c-line:#43292D;--c-text:#F7ECE0;--c-muted:#B39A8C;--c-accent:#FFC72C;--c-accent-ink:#FFD76B;--c-accent-soft:#3A2A0B;--c-on-accent:#2A1800;--c-link:#FFC72C}
+html body .topbar{background:var(--c-surface)!important;border-bottom:3px solid #FFC72C}
+html[data-theme="light"] body .topbar{border-image:linear-gradient(90deg,#C8102E 0 50%,#FFC72C 50% 100%) 1}
+html body .card{border-top:3px solid var(--c-accent)!important}
+html body .btn:not(.ghost){background:var(--c-accent)!important;color:var(--c-on-accent)!important;border:0!important;border-radius:10px!important;font-weight:800}
+html body nav.tabbar{background:var(--c-surface)!important;border:1px solid var(--c-line)!important}
+html body nav.tabbar a.active{color:var(--c-accent)!important}
+html body .brand-name{color:var(--c-accent)!important}
+html[data-theme="light"] body .aq-num{color:#2A1215!important}
+/* усиление: красная шапка карточки AQI, золотое солнце-ореол, level не обрезается */
+html body .hero.aq-p{background:linear-gradient(180deg,#C8102E 0 8px,var(--c-surface) 8px)!important;border-radius:16px!important}
+html body .aq-A .aq-sky{display:none}
+html[data-theme="light"] body .hero.aq-p::before{content:"";position:absolute;right:-30px;top:20px;width:150px;height:150px;border-radius:50%;background:repeating-conic-gradient(#FFC72C 0 6deg,transparent 6deg 15deg);opacity:.22;z-index:0;display:block!important}
+html body .aq-lvl b{font-size:21px!important;line-height:1.15;overflow-wrap:normal}
+html body .eco-homego{background:#FFC72C!important;color:#2A1800!important;border:0!important}
+html body .eco-homego *{color:#2A1800!important}

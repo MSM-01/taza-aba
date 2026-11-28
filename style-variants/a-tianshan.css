@@ -1,0 +1,16 @@
+/* Вариант A · «Тянь-Шань»: светлый, чистый, ледниковый синий. Спокойно и официально. */
+:root,html[data-theme]{--c-radius:16px;--c-radius-sm:11px;--c-font:"Inter","Manrope",system-ui,sans-serif;--c-head:"Montserrat","Inter",system-ui,sans-serif}
+html[data-theme="light"]{--c-bg:#F2F6FA;--c-sidebar:#fff;--c-surface:#fff;--c-surface-2:#E8F0F7;--c-line:#D8E3EE;--c-text:#0B2239;--c-muted:#5B7089;--c-accent:#0B5FA5;--c-accent-ink:#084C85;--c-accent-soft:#DCEBF8;--c-on-accent:#fff;--c-link:#0B5FA5}
+html[data-theme="dark"]{--c-bg:#0A1522;--c-sidebar:#0D1B2B;--c-surface:#12243A;--c-surface-2:#183049;--c-line:#22405E;--c-text:#EAF2FA;--c-muted:#8FA6BE;--c-accent:#4FB0F0;--c-accent-ink:#8FD0F8;--c-accent-soft:#143554;--c-on-accent:#04121F;--c-link:#7CC4F5}
+html body .topbar{background:var(--c-surface)!important;border-bottom:1px solid var(--c-line)}
+html body .card{box-shadow:0 1px 2px rgba(11,34,57,.05),0 10px 28px -16px rgba(11,34,57,.22)!important}
+html body .btn:not(.ghost){background:var(--c-accent)!important;color:var(--c-on-accent)!important;border:0!important;border-radius:12px!important;font-weight:700}
+html body nav.tabbar{background:var(--c-surface)!important;border:1px solid var(--c-line)!important}
+html body nav.tabbar a.active{color:var(--c-accent)!important}
+html body .brand-name{color:var(--c-accent)!important}
+/* усиление: чистая белая карточка AQI с ледяной шапкой, level не обрезается */
+html body .hero.aq-p{background:linear-gradient(180deg,var(--c-accent-soft),var(--c-surface) 46%)!important;border-radius:20px!important}
+html body .aq-A .aq-sky{display:none}
+html body .aq-lvl b{font-size:21px!important;line-height:1.15;overflow-wrap:normal}
+html body .eco-homego,html body .route-me,html body a.rt-me{background:var(--c-accent)!important;color:#fff!important;border:0!important}
+html body .eco-homego *,html body a.rt-me *{color:#fff!important}

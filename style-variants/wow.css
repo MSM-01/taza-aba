@@ -1,0 +1,21 @@
+/* Общий «вау»-слой для всех вариантов: появление, свечение уровня, пульс маркера, счётчик AQI. */
+html body .aq-A .aq-main{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+html body .aq-A .aq-lvl{padding-bottom:0!important;width:100%}
+html body .aq-lvl b{font-size:22px!important;white-space:normal}
+html body .hero.aq-p::after{content:"";display:block!important;position:absolute;left:-10%;top:8%;width:70%;height:70%;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--lvc) 40%,transparent),transparent);filter:blur(24px);z-index:0;pointer-events:none;animation:wowBreath 5s ease-in-out infinite alternate}
+@keyframes wowBreath{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+html body .aq-mk{animation:wowPulse 2s ease-out infinite}
+@keyframes wowPulse{0%{box-shadow:0 0 0 3px var(--c-surface),0 0 0 3px var(--lvc)}100%{box-shadow:0 0 0 3px var(--c-surface),0 0 0 16px transparent}}
+html body .aq-bar i{transform-origin:left;animation:wowBar .9s cubic-bezier(.2,.8,.2,1) both}
+html body .aq-bar i:nth-child(2){animation-delay:.08s}html body .aq-bar i:nth-child(3){animation-delay:.16s}html body .aq-bar i:nth-child(4){animation-delay:.24s}html body .aq-bar i:nth-child(5){animation-delay:.32s}html body .aq-bar i:nth-child(6){animation-delay:.4s}
+@keyframes wowBar{from{transform:scaleX(0)}}
+html body #view>*{animation:wowUp .6s cubic-bezier(.2,.8,.2,1) both}
+html body #view>*:nth-child(2){animation-delay:.07s}html body #view>*:nth-child(3){animation-delay:.14s}html body #view>*:nth-child(4){animation-delay:.21s}html body #view>*:nth-child(n+5){animation-delay:.28s}
+@keyframes wowUp{from{opacity:0;transform:translateY(14px)}}
+html body .aq-num{text-shadow:0 0 40px color-mix(in srgb,var(--lvc) 45%,transparent)!important}
+/* переключатель стилей */
+#stSw{position:fixed;z-index:9999;right:10px;bottom:92px;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(20,20,24,.82);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.35);font:700 12px/1 system-ui,sans-serif}
+#stSw button{all:unset;cursor:pointer;padding:8px 11px;border-radius:999px;color:#ddd;min-width:20px;text-align:center}
+#stSw button[aria-pressed=true]{background:#fff;color:#111}
+@media (prefers-reduced-motion:reduce){html body *{animation:none!important}}
