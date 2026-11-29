@@ -1,7 +1,7 @@
 {
  "title": "Taza Aba — news headlines from public RSS feeds",
  "note": "Headline, link to the original article, date and a short teaser only. Copyright belongs to the publishers.",
- "updated": "2026-11-29T07:15:26.640Z",
+ "updated": "2026-11-29T17:44:14.018Z",
  "sets": {
   "kg-ru": [
    {
@@ -19,7 +19,7 @@
    {
     "name": "Kloop",
     "url": "https://kloop.kg/feed/",
-    "ok": true,
+    "ok": false,
     "items": 12
    }
   ],
