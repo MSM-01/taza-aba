@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:52Z",
+ "updated": "2026-12-23T22:59Z",
  "method": "obs−CAMS = c0 + Σ a·H·D (ridge, 14 d) + nowcast τ=6 h",
  "tau": 6,
  "cities": {
